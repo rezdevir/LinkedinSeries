@@ -9,6 +9,7 @@ public class MonteCarloSimulation : MonoBehaviour
     public delegate void OnChangeVectorDelegate(Vector2 pos);
     public event  OnChangeVectorDelegate OnChangePos;
     
+    [SerializeField] Color missColor;
     [SerializeField] float Radius;
     [SerializeField] float Width;
     [SerializeField] Transform Sqaure;
@@ -51,9 +52,10 @@ public class MonteCarloSimulation : MonoBehaviour
     {
         Vector2 tmp_p=RandomPosition();
         OnChangePos?.Invoke(tmp_p);
-        Instantiate(dot,tmp_p,transform.rotation,Sqaure);
+        GameObject temp=Instantiate(dot,tmp_p,transform.rotation,Sqaure);
         if(IsInCircle(tmp_p))
             in_circle++;
+        else temp.GetComponent<SpriteRenderer>().color=missColor;
         gen_node++;
         pi=EstimatePi();
     }

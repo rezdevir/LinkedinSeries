@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - planet
   layers:
   - Default
   - TransparentFX
@@ -14,7 +15,7 @@ TagManager:
   - 3dWorld
   - 2dWorld
   - ChalkBoard
-  - 
+  - planet
   - 
   - 
   - 
